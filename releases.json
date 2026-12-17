@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "version": "0.1.8",
+      "date": "2026-12-17",
+      "needs_step": false,
+      "notes": [
+        "One sidebar holds the environment, departments and teams; the top bar is gone. A collapsed rail shows waiting work as a named dot.",
+        "Every page opens with one band: breadcrumb, a title that switches between teams or departments, one meta line and one primary action.",
+        "Side panels and settings show framed lists with a fixed label column and actions inside the row; no text floats outside a frame.",
+        "Tabs have one underline, on the active tab only. Page sub-switches (Models, Users) have equal segments.",
+        "A department has its own pages (board, learning, memory, settings) and can add or remove a page; the server refuses to remove a page that still has waiting items and records the change in the audit log.",
+        "Settings v2: Models, Providers, Defaults and Memory follow the environment in the sidebar; a model panel shows Details, Usage and Settings, and a provider key is changed only in Providers. Models asks to pick one environment instead of editing all.",
+        "A person's panel has Access, Sign-in and Activity; a person's access cannot be saved while it has not loaded.",
+        "Environment setup lists integrations in one table template; an integration that does not answer says why in plain words, and empty kinds fold into one row.",
+        "The model of an agent reads \"<model> · company default\" when it follows the company default.",
+        "Pages stay under 0.02 layout shift while they load at desktop and phone widths, and nothing scrolls sideways at 390 pixels."
+      ],
+      "summary": "New design: one sidebar, one page band, framed lists and one table template on every page."
+    }
+  ]
+}
