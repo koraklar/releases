@@ -2,6 +2,20 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.9",
+      "date": "2026-12-18",
+      "needs_step": false,
+      "notes": [
+        "A team has a default model in Settings → Context. An agent uses its own model, else the team default, else the company default; the agent panel names which one (\"<model> · team default\", \"· company default\"). A change of the team default makes a new team version.",
+        "A run fails with a plain reason when the model it should use is gone or not allowed in its environment; it never switches to another model silently.",
+        "Used by in the model panel lists the teams and agents that use a model in every environment, the team defaults among them, with links to the team, the agent and the team settings. Only an administrator sees it.",
+        "A model that is still used, also through a team or company default, cannot be deleted; the dialog lists what uses it.",
+        "Shared components of the console were split and their width options unified, and the table keeps its cells while counts load, so menus no longer close by themselves.",
+        "The nightly fresh-install check may take up to 35 minutes."
+      ],
+      "summary": "A team can have its own default model, and every model shows where it is used."
+    },
+    {
       "version": "0.1.8",
       "date": "2026-12-17",
       "needs_step": false,
