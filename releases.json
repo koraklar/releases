@@ -2,6 +2,21 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.12",
+      "date": "2026-12-18",
+      "needs_step": false,
+      "notes": [
+        "The product name is Koraklar in the console, the sign-in page, About, the installer messages and the documentation. The command line, settings and API do not change.",
+        "The image and the release repository have new addresses. The previous image stays in its registry, so a rollback to 0.1.11 still works.",
+        "`install.sh` keeps the tag but uses the new image name when `.env` records the previous image of the product. An image from your own mirror, an image with a registry port and an image pinned by digest stay as you set them.",
+        "A board column that holds more tasks than it shows has a \"Show all\" link: it opens the task list of that status with the filters of the board.",
+        "Edit of an alert source is one column: name, format as a list, access, More settings (open when it holds values) and On.",
+        "Report a problem asks only what is needed, with plain labels.",
+        "Polish: the Code section of Environment setup has regular buttons and aligned columns, the limits of a team have inputs of one width, the table of an Overview chart keeps its columns, the actions of What is missing stay on one line, About has space between its sections, the collapsed side menu keep…"
+      ],
+      "summary": "The product is now called Koraklar (it was Stevanta) and it moved to a new GitHub organization: the release repository and the image have new addresses, and the releases list moves with them."
+    },
+    {
       "version": "0.1.11",
       "date": "2026-12-18",
       "needs_step": false,
