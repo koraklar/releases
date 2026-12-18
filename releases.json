@@ -2,6 +2,38 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.11",
+      "date": "2026-12-18",
+      "needs_step": false,
+      "notes": [
+        "Overview shows what needs attention by the name of the integration, not by an id, and the retry loop of a step on the team board is visible with its label under the line.",
+        "The teams of an open department stay where they are when you open another department.",
+        "A failed memory test says what happened in plain words with the address, and keeps the raw text under Details.",
+        "The Add integration form opens from a link only for people who may change integrations; viewers no longer see it.",
+        "Info tips open on tap and by keyboard, so they work on a phone and are tied to their field for screen readers.",
+        "A failed image pull points to the sign-in and the contact, not to a source build.",
+        "New team in the side menu shows its plus icon; the chip and the button in a panel head sit on one line; the tab bar count sits beside its icon; the phone page band has a gap below its last row; switch labels are centred; the tabs of a block panel scroll with a fade instead of cutting labels.",
+        "About no longer hides the end of the libraries list under its pager, and turning the update check off no longer makes the table jump.",
+        "API: \"Whole account\" no longer wraps, and an empty list shows no pager.",
+        "Phone tables show each record as a framed card, values wrap to two lines instead of being cut, and the integration add dialog shows loading and errors.",
+        "A department has a labelled \"+ Add\" button. It adds pages and integrations of the environment in one dialog and opens the add form of the chosen kind.",
+        "The global Simple and Advanced switch is gone from the team board. Extra settings sit under a \"More settings\" row in each tab, and the palette ends with \"More steps\". Overview keeps its own switch.",
+        "The trend on Overview has axis labels, dots on days with data and a dotted line for days without alerts.",
+        "Number fields have a size that fits their value (short, money, tokens) and narrow fields sit beside their label on a phone.",
+        "Memory settings use the standard footer (Use the service configuration, Test, Save); Overview and Environment setup show what is not working in one panel.",
+        "The Learning page shows one banner when memory is off instead of a second empty panel.",
+        "Activity is one dense row per record, with a short reason chip; masked values read \"password changed\".",
+        "System shows the update command in a framed copy box that wraps, with the Compose and Helm switch beside it.",
+        "Kinds of starts and of alert sources are shown as plain tags; the Users and Activity lists and the department learning page use one state line.",
+        "The Add a step panel of the team board is one clean frame: section labels instead of boxes and a one-line \"More steps\".",
+        "The New team dialog has a plain stepper and moves field help into info tips; the team Owner and Context tabs and the prompt cache option are shorter, with help in tips.",
+        "Change the password stacks its fields; the Add a model key dialog shows its two choices as aligned buttons.",
+        "About drops its intro paragraph and Appearance drops its description.",
+        "The install guide in the README and in `install.md` is now one numbered path from download to first sign-in."
+      ],
+      "summary": "Polish and fixes for the console: clearer lists and forms, a labelled Add in a department, readable phone tables and one simpler install guide."
+    },
+    {
       "version": "0.1.10",
       "date": "2026-12-18",
       "needs_step": false,
