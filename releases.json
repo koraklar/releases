@@ -2,6 +2,24 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.10",
+      "date": "2026-12-18",
+      "needs_step": false,
+      "notes": [
+        "The product is now called Stevanta in the console, the sign-in page, About and the customer documentation. The command line, settings and API keep their names.",
+        "Settings has a System tab for administrators: version and build of this install, what runs (the same checks as `aiops doctor`), the exact command that upgrades and the list of changes. About shows one Updates row. Nothing updates itself.",
+        "A daily update check reads a releases list at `AIOPS_RELEASES_URL` (empty by default, so no request is made); `AIOPS_UPDATE_CHECK=false` or `aiops install --no-update-check` turns it off. The check is one plain GET with no identifier of the install.",
+        "A first-run checklist on Overview shows what is still missing to get a first result; any finished work counts as the first result, so an install that already works does not see it. A Development tasks template starts a task team in one step.",
+        "A test alert runs through the same path as a real one with a Test tag. It runs no hooks (they are listed as skipped), stays out of Overview, accuracy, memory and Needs you, and is deleted after 7 days or by hand after a confirmation.",
+        "Local models: an administrator pulls, lists and removes the models of an Ollama server from Providers and adds one as a model; a server that does not answer says so with a retry.",
+        "A code integration of GitHub without an address uses the public GitHub API, and a git host without an address is refused when it is saved, so indexing no longer fails with \"missing protocol\".",
+        "Tools show what to set up when no tool server is configured; Metrics to watch wraps a long query; Variables of a prompt fold into one row; the alert start of a team names the rule and where it is set; Team as text and Propose a change have framed rows.",
+        "A department's task board opens in the view you chose last (board, table or list).",
+        "Every release has notes: a GitHub Release in the customer repository, a file in `docs/releases/` and the releases list."
+      ],
+      "summary": "Stevanta: a System page, a first-run checklist, a test alert, local models and release notes for every version."
+    },
+    {
       "version": "0.1.9",
       "date": "2026-12-18",
       "needs_step": false,
