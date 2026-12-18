@@ -1,6 +1,6 @@
 <div align="center">
 
-# Stevanta
+# Koraklar
 
 **AI agent teams for incidents and engineering work — on your own servers.**
 
@@ -10,7 +10,7 @@
 
 ---
 
-Stevanta gives each department its own team of AI agents. When an alert fires or a task arrives, the team
+Koraklar gives each department its own team of AI agents. When an alert fires or a task arrives, the team
 collects the evidence — logs, traces, metrics and the code that changed — weighs the likely causes and writes a
 short report with the cause cited from the evidence. People stay in charge: they approve, correct and teach the
 team with a verdict.
@@ -35,7 +35,7 @@ This repository holds only the public list of releases. It has no product code.
 An install can check it once a day. The check is **off by default**; an administrator turns it on with:
 
 ```
-AIOPS_RELEASES_URL=https://raw.githubusercontent.com/stevanta-ai/releases/main/releases.json
+AIOPS_RELEASES_URL=https://raw.githubusercontent.com/koraklar/releases/main/releases.json
 ```
 
 ## Privacy
@@ -58,4 +58,4 @@ Newest first. `needs_step` is `true` when an upgrade to that version needs a man
 
 ---
 
-<div align="center"><sub>© 2026 Stevanta</sub></div>
+<div align="center"><sub>© 2026 Koraklar</sub></div>
