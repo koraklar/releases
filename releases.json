@@ -2,6 +2,49 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.14",
+      "date": "2026-12-26",
+      "needs_step": false,
+      "notes": [
+        "Memory of departments, off by default. A team that writes it saves a short record of each finished task. Records are kept and searched, but not yet given to agents. The Memory tab of a department shows the records, what each team writes, and lets a person delete one.",
+        "Retry a failed or cancelled task: a new task starts and the two name each other.",
+        "Cancel a task that is held by the daily limit. It is shown as cancelled, not as a failure.",
+        "Owner, backup owner, purpose and allowed use of a live team are saved directly, without a new version.",
+        "Overview is one page: whether everything works, the results of the period and the teams. The day by day figures open from a result or a team.",
+        "An alert source opens on its facts and shows the alerts of the environment this month, how many came to its address and the other ways they came.",
+        "The list view of tasks keeps status, verdict and time in the same place on every row.",
+        "Models shows what was spent on each model this month, which left the Overview.",
+        "Models are added in one window, \"Add a model\": where it runs, its key when the provider has none, the models. The Providers page is gone; a key is changed or removed in the drawer of a model.",
+        "One key per model provider or server address. A model's own key moves there when there is none; otherwise it is deleted and the model uses the shared key.",
+        "Right, partly and wrong are counted only for tasks that a model answered.",
+        "The history of a task shows what a person decided about it.",
+        "The memory of similar past incidents is gone. Its settings `AIOPS_SIMILARITY_ENABLED`, `AIOPS_SIMILARITY_NEIGHBOURS`, `AIOPS_SIMILARITY_MINIMUM` and `AIOPS_SUSPECT_CONFIRMED_BEFORE_POINTS` have no effect and can be removed.",
+        "A change of a team draft that could not be saved says so and is not lost when another team or page is opened.",
+        "A model whose key was refused is shown as refused until a call is answered or the key is checked again.",
+        "A model, team or environment that a person has no access to is not named on Models and Prompts.",
+        "Running a task and copying work on a plain HTTP address.",
+        "The alert funnel: alerts, model answered, cause found, right diagnoses.",
+        "The trend chart with several measures and the period before.",
+        "Spend per model as a chart, cost by kind of work, cost over time and tokens.",
+        "Team streaks.",
+        "The questions AI assistants asked, by tool.",
+        "The list of background jobs with their queue; Overview still says what is stuck or failed.",
+        "The button that opens the flow dashboard.",
+        "What each person did: verdicts, questions and the assistant used."
+      ],
+      "summary": "**New**"
+    },
+    {
+      "version": "0.1.13",
+      "date": null,
+      "needs_step": false,
+      "notes": [
+        "The update check works out of the box: the releases address defaults to the public release feed. `AIOPS_RELEASES_URL` still overrides it, and an empty value turns the check off.",
+        "The seeded department status \"Stopped\" is now called \"Failed\" where it was never renamed."
+      ],
+      "summary": "**Changed**"
+    },
+    {
       "version": "0.1.12",
       "date": "2026-12-18",
       "needs_step": false,
