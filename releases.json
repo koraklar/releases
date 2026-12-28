@@ -2,6 +2,33 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.16",
+      "date": "2026-12-28",
+      "needs_step": false,
+      "notes": [
+        "The agents of a team can start a new task with up to three short records from tasks closed before. Turn it on per team with \"Agents get records\" under Who uses memory, on the Memory tab of a department. It is off for every team after the upgrade. Tasks started by an alert or a schedule get no recor…",
+        "Agents get only records that a person confirmed. Right confirms the answer. With Partly or Wrong a person can write the right answer and tick \"Use this as the right answer next time\"; without the box no agent gets the note.",
+        "The model that searches memory is chosen in Settings > Models, in the row \"Search model for memory\". It is saved only when it answers. The Memory page says when no model is set or the model does not answer, and memory cannot be switched on without it. The model cannot change once a record is indexe…",
+        "A record says whether its latest change is still being saved, waits or was given up, with Try again. Overview says how many tasks were not saved to memory.",
+        "The story of a task names the records its agents got and what memory holds of its answer. A record names the last tasks that got it.",
+        "`aiops memory trial` runs the saved tasks of a team without records and with them, under a limit of cost, and writes the answers in mixed order for a person to rate. `aiops memory search-check` measures the search on a made-up set at no cost. Whether records make the answers of your teams better is…",
+        "\"Who writes records\" is now \"Who uses memory\": one switch for the department and two for each team, writing and getting.",
+        "A record changes its state only by a verdict of a person or by deleting it. Its age changes nothing, and a rating given through MCP confirms nothing.",
+        "When a task goes to another team or runs again, its record is no longer confirmed until a person confirms the new answer.",
+        "A record stays after its task is purged, with its own short copy of the task, the answer and the note. It goes with its department or its environment. A task whose record waits for a person is kept until someone rates it; such tasks of a deleted team are purged as usual.",
+        "The log of memory searches keeps what was found, never the question.",
+        "Rating many tasks at once never replaces a rating that a person gave, also not one given at the same moment.",
+        "An MCP client cannot change a verdict that a person gave.",
+        "The steps to remove the data of a person (`docs/data-flow-and-retention.md`) cover tasks, memory records and evaluation cases.",
+        "On the Memory page the date of a team is shown whole, and the summary of a record gets the free width.",
+        "Needs you shows the answer to rate on two lines, and after Partly or Wrong a link to say what is right.",
+        "A rating that the server refuses stays in its dialog with what was typed, and closing the dialog asks before the text is lost.",
+        "\"Needs fixing\" stands on traces and logs only when a check of them failed. Metrics or a source that was not set up no longer read as stopped runs; no run was ever stopped by it.",
+        "Setting up a department without an alert team ends with \"Run a task\", no longer with \"Send test alert\" only."
+      ],
+      "summary": "**New**"
+    },
+    {
       "version": "0.1.15",
       "date": "2026-12-27",
       "needs_step": false,
