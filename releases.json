@@ -2,23 +2,123 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.20",
+      "date": "2027-01-01",
+      "needs_step": true,
+      "notes": [
+        "Spaces and line breaks around a secret of a connection are no longer saved with it.",
+        "A date and a time look the same everywhere: hints show them as 31 Dec 2026, 07:14:05, and texts written by the server (the start of an alert, the header of a team text, the memory command line, the note on a refused model key) as 31 Dec 2026, 07:14 UTC, or 31 Dec 2026 where only the day matters.",
+        "A cancelled task no longer holds part of the daily limit until the call it is in, to a model or a tool, ends. What that call costs still counts.",
+        "A task gives back exactly the part of the daily limit it took, on the day it took it, also when its question is answered on a later day or the limit changes meanwhile.",
+        "Creating the first administrator of a new install sets the company time zone to the zone of that browser. An install that is already set up keeps its zone; check it in Settings -> Company.",
+        "Next runs of a schedule shows the runs in your own time, like every other date and time. The schedule still runs on the company time zone, which is now shown with it, in the new team wizard too.",
+        "Overview calls a dead connection Not working, as Environment setup does, and one that does not answer Last attempt failed.",
+        "The search of Activity finds what was done, for example Made live.",
+        "The title of a card and the rows under it start on one line.",
+        "A task has one word and one colour everywhere. When a person is needed it says To decide, To review or To rate, in amber; else it says its state, or Daily limit reached. A card on the board says the word only when its column does not. The head of a task names a column of your own as the place on th…",
+        "A task that its resolved alert cancelled says so on its page and in History.",
+        "Next task stays in the department of the task and is a second button, not the main one.",
+        "The menu of a task copies its answer as Markdown text, without the team, cost or notes.",
+        "After Send back the decision shows the round and what was asked to change.",
+        "API: `POST /items/{id}/send-back` is gone. Send an answer back with `POST /items/{id}/decision`, the decision `back` and a `comment`; the other decisions take no comment. A proxy that lists the paths no longer needs the old one.",
+        "API: a step of a task holds its question to a person and the answer in one field, `asked` (`next`, `back`, `acted`, `tool`, `proposal`, `decision`, `comment`), in place of `asks`, `then`, `back`, `comment`, `question`, `acted` and `answer`.",
+        "Of two answers to one question only the first counts. The second is told that the task changed, with the code `item_changed`.",
+        "A count of one is said in the singular: 1 run, 1 tool, 1 task, 1 time, 1 live team, 1 status, 1 call.",
+        "On a phone, Cancel and Save of a card are equally wide and fill the row from edge to edge of its fields.",
+        "On a phone, a text field for a sentence, such as Purpose, is at least three rows high.",
+        "On a phone, the hint of More settings stands under its title.",
+        "On a phone, each start of When it runs shows its kind and switch on the first line, then its name, then when.",
+        "The last column of When it runs is called When, and the time of the last alert or webhook call says Last.",
+        "On a phone, the note of a card that does not fit beside its title stands under it on the left.",
+        "Retry all on Needs you says how many tasks it starts again, for example Retry all 12.",
+        "The step that checks an answer is called Reviewer everywhere, also under its name in its drawer, which said Review.",
+        "The API knows three kinds of step, `agent`, `reviewer` and `tool_step`: the contract lists them as an enum, and a team with another kind is refused when it is saved (422) or read from text, with the three names in the message.",
+        "A step without an answer (an unreadable or empty one, no turns or money left, a failed tool step, a review with no verdict) now ends the task as Failed and nothing after it is called, so a reviewer can no longer send a silent step back.",
+        "A dollar limit of a team, an agent or a day must be at least 0.01; empty means no limit.",
+        "An agent that says nothing about what it does is a problem that stops Make live."
+      ],
+      "summary": "From 0.1.19. The database change needs the service stopped and has no way back except a backup:"
+    },
+    {
       "version": "0.1.19",
       "date": "2026-12-31",
-      "needs_step": false,
-      "notes": [],
-      "summary": ""
+      "needs_step": true,
+      "notes": [
+        "Asks a person first, one switch on the tools of an agent, on by default for a tool that may change something. The task waits, shows the tool and everything it would send, and you press Allow once or Do not allow; after Do not allow the agent goes on without the tool. History says which.",
+        "Send back beside Approve and Reject: write what should change, and the agent does the work again and asks again. It is offered only while nothing that would run again has changed anything outside.",
+        "Where in the code on a task: when the answer names a place that is in the saved code graph, a folded block shows it with what calls it and what it calls.",
+        "Add start works on a live team, without opening a draft, and says whether the new start is on at once.",
+        "Any agent of any team can use the tool Evidence around an alert: suspects, failed requests, logs and changes at a time.",
+        "An alert opens an ordinary task: it has the same page, History, limits, Retry and rating as any other. A team that takes alerts can have the other starts too, and can use memory.",
+        "The ready team Incident diagnosis is one agent that reads the evidence, followed by a Reviewer.",
+        "A team can take alerts before its environment has traces and logs; Add a team warns that each alert is then a paid run that finds little.",
+        "An alert that stops before its task has started cancels the task, and no model is asked.",
+        "A person is also asked before an agent repeats a changing call already made in the task, or uses a changing tool again after an earlier round or an unconfirmed call, even with Asks a person first off.",
+        "After the upgrade the tools of saved teams behave like this: A tool that may change something and had neither Run without asking nor Asks a person before it uses switched on was left out. Now the agent gets it and a person is asked first; this also holds for a tool step. A tool that only reads neve…",
+        "A step that gave no answer is not put up for approval: the task fails at once and names the step. No approval is asked once a task has spent the budget of its team.",
+        "Old alert tasks keep their title, state and answer. Their evidence, causes and fix check are gone. An old task that has no recorded steps or no result can no longer be rated and no longer counts in the share of right answers.",
+        "Rated alert tasks are no longer kept for good: like other tasks they are removed after the retention days, and the older ones at the first hourly cleanup.",
+        "An environment with finished tasks can be deleted once its teams are removed. The window says how many finished tasks, the alert history among them, are deleted with it.",
+        "Addresses of models, trace, log and metric backends, MCP servers, webhooks, code hosts and repositories, and the allowed networks of alert sources, are shown to a company administrator only.",
+        "\"Incoming webhook\" is now called Webhook. The window with its secret shows a ready request to copy and says how the secret is sent, instead of asking to sign the event.",
+        "The window that offers the tools of an MCP server opens as soon as the server is added, and marks each tool that may change data.",
+        "Needs you shows what the Reviewer wrote under an answer you are asked to approve, and the row offers only Open: you approve or reject on the page of the task, where the whole answer is.",
+        "A table in an answer is drawn as a table.",
+        "Make live puts in use only the draft you saw: when someone else changed it meanwhile, it is refused and shows their change. In the API, `POST /teams/{version_id}/activate` now needs `revision`.",
+        "When a draft was made live while you were typing, Load their version opens a new draft, and Undo brings your words back.",
+        "The daily money limit counts a task that waits for a person at once, not only when it ends.",
+        "When every database connection is busy, a request is answered \"the database is unavailable\", not as an internal error.",
+        "A Retry of a task whose team was removed says that the team was removed.",
+        "A deploy whose graph history could not be saved is indexed again within the hour, so \"what changed\" no longer misses it.",
+        "A draft that gives an agent a tool of an MCP server can be compared and made live. It answered with an error.",
+        "Overview opens while background work waits longer than 10 minutes. It answered with an error.",
+        "A period that reaches past the calendar is refused instead of failing.",
+        "On a phone long words and paths in an answer no longer make the card wider than the screen."
+      ],
+      "summary": "From 0.1.18. There is one kind of team now: an alert only starts an ordinary team, and the separate alert engine is gone. This needs steps from you."
     },
     {
       "version": "0.1.18",
       "date": "2026-12-30",
-      "needs_step": false,
-      "notes": [],
-      "summary": ""
+      "needs_step": true,
+      "notes": [
+        "Overview warns under Live teams when a team has used 80 percent of a daily limit, with Open limits.",
+        "Add a team asks for Facts and rules in its Agents step, such as a price list. Every agent of the team reads them with every task.",
+        "A team can start on a Schedule from Add a team. The template Weekly summary, for a team and for a department, now starts by itself every Monday at 08:00 and still takes a task typed by a person.",
+        "Add a team shows what the Reviewer checks, lets you change it, and names it before the team is turned on. A new task team's Reviewer checks that every number and fact comes from the task, Facts and rules or a tool.",
+        "After the first administrator is made, Koraklar asks one question: what should the team do first? Each answer makes a department with one team that is already live. An install that already has a department is not asked.",
+        "The first task of a new install has a ready example text. It runs from Overview without a word typed.",
+        "Edit on the spending limits of a team, pressed while the page still loads, keeps the form open.",
+        "The daily limits of a team (spend and runs per day) are changed only by an administrator of its department or a company administrator. An editor reads them. The budget per task stays part of the draft.",
+        "An alert source that never received anything says Nothing received at this address yet instead of a count of 0.",
+        "Environments no longer says All working to a person who is not a company administrator: it says who sees this.",
+        "Overview judges what works in the same way for every role: a broken model no team of yours uses is named, Background work is left out for a person who cannot see it, a team without traces and logs leaves Integrations not connected, and the count is of the rows shown that say Working. A company admi…",
+        "Names of fields in side panels are short and stay on one line, and what explains a field, in a panel or a window, is behind the \"?\" beside its name. A typed secret is shown with an eye button.",
+        "Rules of the team is now called Facts and rules. The Reviewer of a task team accepts what is written there.",
+        "A task may be 20,000 characters long instead of 4,000. A longer one is not run, and the window links to Facts and rules for what every task needs.",
+        "With a past period, the table of teams on Overview heads its status column Status now.",
+        "A missing source of traces and logs reads Traces and logs not connected on Overview, in the head of a department and on Environments. It opens Add traces and logs at once, and the department no longer shows it in red.",
+        "Set up Koraklar on Overview lists only the steps that are left and says how many. Finished steps and steps that wait for something else are no longer listed. On a phone the steps are open from the start.",
+        "Each step of Set up Koraklar says in a few words why a team cannot work without it. An alert source, traces and logs, and a repository are asked for only when a live team needs them. The code graph in CI is no longer offered there; it stays on Code graph.",
+        "Until the first answer, Overview shows only what is left to set up, and the menu of the company administrator keeps the environment under More.",
+        "The first screens no longer show the version, the address of the server and the words \"First run\" and \"Self-hosted\". The sign-in page is as it was.",
+        "Needs you lists the tasks to decide first, then the ones to review, the failed ones and the ones to rate.",
+        "A row in Needs you shows the answer you are asked to approve and more of the answer to rate, with the department in its own column. Search, filters and boxes appear when more than ten tasks wait.",
+        "A click on a row in Needs you opens the task and only its box ticks it; the side drawer is gone, and the task page says who answered.",
+        "Failed tasks with the same reason are one row in Needs you with Retry all; when the model key is refused, the row also leads an administrator to the key. The row says how many could not be retried and why.",
+        "A rated row keeps Say what is right and Undo until you leave the list.",
+        "The task page shows the answer on top and History folded, with one Retry and no Cancel task beside Reject; cost, steps and versions moved to For engineers.",
+        "After you rate or decide a task, its page offers Next task.",
+        "Needs you shows the column before the titles only when it holds a box or a folded row.",
+        "A task that opened and ended within one minute shows that time once.",
+        "The answer of a task stands straight in its card: a diagnosis leads with its summary, then What to do and Why; who answered and the sources are one line, and the JSON buttons are in the header."
+      ],
+      "summary": "Let running tasks and diagnoses finish first: a step that is unfinished at the update is done again. The database change needs the service stopped, see the release note of revision `0118` in `docs/operate.md`. Before you update, check your default team: the conditions it had saved were ignored unti…"
     },
     {
       "version": "0.1.17",
       "date": "2026-12-29",
-      "needs_step": false,
+      "needs_step": true,
       "notes": [
         "A department administrator can add a team in their department and environments, naming themselves or nobody as its owner, then make it live, switch its starts on and off, and delete it.",
         "A department administrator changes the agents of the teams of their department: opens a draft, edits it, moves the board, names the purpose and makes it live. Measuring, trying a draft, proposals, saved roles and company prompts stay with the company administrator.",
@@ -51,12 +151,12 @@
         "In the settings of a team, picking another team no longer leaves the owner and purpose of the team before on the page.",
         "A failed Compose upgrade says to restore the dump before it prints the command that starts the previous image."
       ],
-      "summary": "**New**"
+      "summary": "From 0.1.16. From an older version read the notes of every release in between too."
     },
     {
       "version": "0.1.16",
       "date": "2026-12-28",
-      "needs_step": false,
+      "needs_step": true,
       "notes": [
         "The agents of a team can start a new task with up to three short records from tasks closed before. Turn it on per team with \"Agents get records\" under Who uses memory, on the Memory tab of a department. It is off for every team after the upgrade. Tasks started by an alert or a schedule get no recor…",
         "Agents get only records that a person confirmed. Right confirms the answer. With Partly or Wrong a person can write the right answer and tick \"Use this as the right answer next time\"; without the box no agent gets the note.",
@@ -78,12 +178,12 @@
         "\"Needs fixing\" stands on traces and logs only when a check of them failed. Metrics or a source that was not set up no longer read as stopped runs; no run was ever stopped by it.",
         "Setting up a department without an alert team ends with \"Run a task\", no longer with \"Send test alert\" only."
       ],
-      "summary": "**New**"
+      "summary": "From 0.1.15: `sh deploy/compose/aiops backup`, then `sh deploy/compose/aiops upgrade --to 0.1.16`. Two migrations (0115 and 0116) run while the service is stopped, so plan a few minutes without it and wait until no task is running. From an older version read the notes of 0.1.15 too: its migrations…"
     },
     {
       "version": "0.1.15",
       "date": "2026-12-27",
-      "needs_step": false,
+      "needs_step": true,
       "notes": [
         "\"Where tasks go\" in team Settings has Edit, Cancel and Save like Owner and purpose, also on a live team; Moving tasks is a switch there, and nothing applies before Save.",
         "When another department takes the other alerts of an environment, someone who may not change that team turns alerts on for a team of their own only with a condition: a service, a label or a lowest severity.",
@@ -116,7 +216,7 @@
         "In a draft, Discard sits in the menu of the bar beside Make live, and Not measured leads to Measure. Agent blocks no longer say \"Not measured yet\".",
         "On the Overview, a refused model key that Set up shows has one button, in Set up; the health row points to it."
       ],
-      "summary": "**New**"
+      "summary": "From 0.1.14: `sh deploy/compose/aiops backup`, then `sh deploy/compose/aiops upgrade --to 0.1.15`. Three migrations (0112, 0113 and 0114) run while the service is stopped, so plan a few minutes without it and wait until no task is running. From an older version read the notes of 0.1.14 too: its mig…"
     },
     {
       "version": "0.1.14",
@@ -139,32 +239,24 @@
         "A change of a team draft that could not be saved says so and is not lost when another team or page is opened.",
         "A model whose key was refused is shown as refused until a call is answered or the key is checked again.",
         "A model, team or environment that a person has no access to is not named on Models and Prompts.",
-        "Running a task and copying work on a plain HTTP address.",
-        "The alert funnel: alerts, model answered, cause found, right diagnoses.",
-        "The trend chart with several measures and the period before.",
-        "Spend per model as a chart, cost by kind of work, cost over time and tokens.",
-        "Team streaks.",
-        "The questions AI assistants asked, by tool.",
-        "The list of background jobs with their queue; Overview still says what is stuck or failed.",
-        "The button that opens the flow dashboard.",
-        "What each person did: verdicts, questions and the assistant used."
+        "Running a task and copying work on a plain HTTP address."
       ],
-      "summary": "**New**"
+      "summary": "From 0.1.12 or 0.1.13: `sh deploy/compose/aiops backup`, then `sh deploy/compose/aiops upgrade --to 0.1.14`. Two migrations (0110 and 0111) run while the service is stopped, so plan a few minutes without it and wait until no task is running."
     },
     {
       "version": "0.1.13",
       "date": null,
-      "needs_step": false,
+      "needs_step": true,
       "notes": [
         "The update check works out of the box: the releases address defaults to the public release feed. `AIOPS_RELEASES_URL` still overrides it, and an empty value turns the check off.",
         "The seeded department status \"Stopped\" is now called \"Failed\" where it was never renamed."
       ],
-      "summary": "**Changed**"
+      "summary": "From 0.1.12: `sh deploy/compose/aiops backup`, then `sh deploy/compose/aiops upgrade --to 0.1.13`. One migration (0105) renames the seeded status."
     },
     {
       "version": "0.1.12",
       "date": "2026-12-18",
-      "needs_step": false,
+      "needs_step": true,
       "notes": [
         "The product name is Koraklar in the console, the sign-in page, About, the installer messages and the documentation. The command line, settings and API do not change.",
         "The image and the release repository have new addresses. The previous image stays in its registry, so a rollback to 0.1.11 still works.",
