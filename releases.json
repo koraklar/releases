@@ -2,6 +2,27 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.21",
+      "date": "2027-01-01",
+      "needs_step": false,
+      "notes": [
+        "A new delivery of an event whose task has failed starts a new task with the new input and closes the failed one, which says A newer event started a new task. Before, the delivery was only counted on the failed task and nothing ran. A daily limit holds the new task as it holds any other. While the t…",
+        "A ticket that could not be moved is tried three times, and then the task says why it was not moved.",
+        "The update turns a price of 0 and 0 of a paid model into not known, so the price list and the money limits hold again.",
+        "A model is saved with both prices or with none, and a paid model is not saved with prices of 0, which switched its money limits off. A model on your own server may cost 0.",
+        "A cut answer leads to the setting of the agent that cut it.",
+        "Overview lists failed calls of a model that no team uses under what is not in use, not as a warning.",
+        "Only alert tasks are closed with time: a failed event task stays in Needs you.",
+        "A call is counted at the price typed for its model, not at the price of the library.",
+        "The first step of the setup counts a model of a live team as answering only once it passed.",
+        "Fix the model key is offered only when the key is missing or refused.",
+        "Putting a version back and its owners are saved together or not at all.",
+        "A request to delete personal data also finds it in the earlier runs of a task.",
+        "The doctor names the present pages and does not fail for traces and logs that nobody set up."
+      ],
+      "summary": "From 0.1.20. The database change only adds a table. Back up before the upgrade, as always."
+    },
+    {
       "version": "0.1.20",
       "date": "2027-01-01",
       "needs_step": true,
